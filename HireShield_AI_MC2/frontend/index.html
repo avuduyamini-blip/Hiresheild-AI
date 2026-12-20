@@ -1,0 +1,268 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HireShield AI | Offer Safety Check</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <div class="brand">
+    <span class="shield">◆</span>
+    <span data-i18n="title">HireShield AI</span>
+  </div>
+
+  <span class="tag" data-i18n="subtitle">
+    Job & Internship Verification
+  </span>
+
+  <div class="language-selector">
+    <label for="languageSelect" data-i18n="language">Language:</label>
+
+    <select id="languageSelect">
+      <option value="English">English</option>
+      <option value="Telugu">తెలుగు</option>
+      <option value="Hindi">हिन्दी</option>
+    </select>
+  </div>
+
+</header>
+
+<main>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+
+    <div class="eyebrow" data-i18n="hero">
+      SMART JOB & INTERNSHIP VERIFICATION
+    </div>
+
+    <h1>
+      <span data-i18n="heroTitle">Before you trust an offer,</span><br>
+      <span data-i18n="heroHighlight">check it with HireShield.</span>
+    </h1>
+
+    <p data-i18n="heroDescription">
+      Review suspicious job messages, identify warning signs and understand your risk score.
+    </p>
+
+  </section>
+
+  <section class="workspace">
+
+    <!-- INPUT PANEL -->
+
+    <div class="panel input-panel">
+
+      <div class="section-head">
+        <div>
+          <small data-i18n="step1">STEP 01</small>
+          <h2 data-i18n="checkOffer">Check a job offer</h2>
+        </div>
+
+        <span class="live" data-i18n="ready">● READY</span>
+      </div>
+
+      <label for="offerText" data-i18n="pasteLabel">
+        Paste job or internship offer text
+      </label>
+
+      <textarea
+        id="offerText"
+        placeholder="Paste the complete job message or offer letter here..."
+        data-i18n-placeholder="placeholder"
+      ></textarea>
+
+      <!-- PDF AND IMAGE UPLOAD -->
+
+      <div class="upload-box">
+
+        <div>
+          <strong data-i18n="upload">Upload offer document</strong>
+
+          <small data-i18n="uploadInfo">
+            PDF, PNG, JPG or WEBP · Max 5 MB · Text extraction and OCR
+          </small>
+        </div>
+
+        <label class="upload-btn" for="imageFile" data-i18n="chooseFile">
+          Choose file
+        </label>
+
+        <input
+          id="imageFile"
+          type="file"
+          accept=".pdf,application/pdf,image/png,image/jpeg,image/webp"
+          hidden
+        >
+
+      </div>
+
+      <div id="fileName" class="file-name"></div>
+
+      <button id="checkBtn" class="primary">
+        <span data-i18n="analyse">Analyse offer</span>
+        <span>→</span>
+      </button>
+
+      <p class="privacy" data-i18n="privacy">
+        Your demo inputs are processed for this check.
+        Do not upload real personal or banking information.
+      </p>
+
+    </div>
+
+    <!-- RESULT PANEL -->
+
+    <div class="panel result-panel">
+
+      <div class="section-head">
+        <div>
+          <small data-i18n="step2">STEP 02</small>
+          <h2 data-i18n="safetyReport">Safety report</h2>
+        </div>
+
+        <span class="report-id" data-i18n="liveAnalysis">
+          LIVE ANALYSIS
+        </span>
+      </div>
+
+      <div id="emptyState" class="empty">
+
+        <div class="empty-icon">⌕</div>
+
+        <h3 data-i18n="emptyTitle">
+          Your report appears here
+        </h3>
+
+        <p data-i18n="emptyDescription">
+          Submit an offer to see its risk score, warning signs
+          and verification advice.
+        </p>
+
+      </div>
+
+      <div id="result" hidden>
+
+        <div class="score-row">
+
+          <div>
+            <small data-i18n="riskScore">RISK SCORE</small>
+
+            <div class="score">
+              <span id="score">0</span>
+              <small>/100</small>
+            </div>
+          </div>
+
+          <div id="verdict" class="verdict">—</div>
+
+        </div>
+
+        <div class="meter">
+          <div id="meterFill"></div>
+        </div>
+
+        <p id="advice" class="advice"></p>
+
+        <h3 class="subhead">
+          <span data-i18n="warningSigns">Detected warning signs</span>
+          <span id="flagCount">0</span>
+        </h3>
+
+        <div id="flags" class="flags"></div>
+
+        <h3 class="subhead" data-i18n="modelExplanation">
+          AI model explanation
+        </h3>
+
+        <div class="model-box">
+
+          <div class="model-line">
+            <span data-i18n="prediction">Model prediction</span>
+            <b id="modelPrediction">Not trained</b>
+          </div>
+
+          <div class="model-line">
+            <span data-i18n="confidence">Confidence</span>
+            <b id="modelConfidence">—</b>
+          </div>
+
+          <div class="feature-title" data-i18n="features">
+            Top words / features
+          </div>
+
+          <div id="features" class="feature-list"></div>
+
+        </div>
+
+        <div id="secondOpinion" class="second-opinion" hidden></div>
+
+        <div class="timing" id="timing"></div>
+
+        <!-- CYBER CRIME INFORMATION -->
+
+        <div class="report-links">
+
+          <b data-i18n="reportHelp">
+            Need help or want to report?
+          </b>
+
+          <a href="https://cybercrime.gov.in/"
+             target="_blank"
+             rel="noopener"
+             data-i18n="cyberPortal">
+            National Cyber Crime Portal ↗
+          </a>
+
+          <a href="tel:1930" data-i18n="cyberHelpline">
+            Cyber fraud helpline: 1930
+          </a>
+
+        </div>
+
+        <p class="disclaimer" id="disclaimer"></p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HOW IT WORKS -->
+
+  <section class="bottom-note">
+
+    <div>
+      <b data-i18n="howItWorks">How it works</b>
+
+      <p data-i18n="process">
+        Offer text / PDF / screenshot → red-flag checks →
+        risk score → explanation and next steps.
+      </p>
+    </div>
+
+    <div class="chips">
+      <span>R1 · Explainable checks</span>
+      <span>R2 · ML model ready</span>
+    </div>
+
+  </section>
+
+</main>
+
+<footer data-i18n="footer">
+  HireShield AI · The TrustForge · HWA26-ZBRX · Team 28
+</footer>
+
+<script src="languages.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
